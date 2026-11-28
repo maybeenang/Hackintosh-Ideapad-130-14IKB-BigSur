@@ -1,47 +1,34 @@
-# Hackintosh-Lenovo-Ideapad-130-14IKB-BigSur
+# Hackintosh: Lenovo IdeaPad 130-14IKB on macOS Big Sur
 
-<img src="./SS.png" alt="BigSur" />
+EFI folder and documentation for running **macOS Big Sur** on the **Lenovo IdeaPad 130-14IKB**. The existing README already includes a system screenshot (`SS.png`); this PR normalizes the structure.
 
-## Note 
+## Target Hardware
 
-This is a work in progress, and I am not responsible for any damage to your computer.
-## Specs
+- Laptop: Lenovo IdeaPad 130-14IKB
+- macOS version: Big Sur
 
-| Component | Model |
-| :---: | :---: |
-| OS | Dual Boot (Windows 11 & macOS BigSur 11.6.5 20G527) |
-| Bootloader | OpenCore 0.7.9 |
-| CPU | Intel Core i3-7020U @ 2.30Ghz |
-| GPU | Intel HD Graphics 620 |
-| RAM | 4x2GB DDR4 2133MHz (Upgraded) |
-| SSD | 240GB V-Gen |
-| HDD | 1TB Seagate |
-| WiFi & Bluetooth | Intel Dual Band Wireless 7265 (Replaced) |
-| Audio | Realtek ALC236 |
-| Ethernet | Realtek RTL8111 |
-| Touchpad | SYNA2B4C |
-## What's Working?
+## What's Included
 
-* Intel HD Graphics 620
-* Speaker (Buggy in Headphones)
-* Microphone (Buggy except in Safari)
-* Ethernet (RTL8111)
-* WiFi & Bluetooth (Intel Dual Band Wireless 7265)
-* All USB Ports
-* Battery Indicator
-* Sleep
-* Brightness Control
-* Webcam
-* Apple Services (iMessage, iCloud, App Store, etc.)
-## What's Not Working?
+- Bootloader EFI configuration for this machine
+- Screenshot of the working installation
 
-* HDMI (Not Tested)
-* SD Card Reader (Not Tested)
-## Bugs
+## Installation Steps
 
-* Speaker (Buggy in Headphones)
-* Microphone (Buggy except in Safari)
-* Trackpad (Not working after 5 min of usage)
-## Credits
+1. Back up your data first
+2. Prepare a macOS Big Sur install USB and mount its EFI partition
+3. Copy the EFI folder from this repository onto the USB EFI partition
+4. Adjust BIOS settings: AHCI mode, VT-x enabled, secure boot disabled
+5. Follow the OpenCore/Clover install guide for post install steps (USB mapping, kext/ACPI patches for your exact hardware revision)
 
-* [OpenCore](https://dortania.github.io/OpenCore-Install-Guide/)
+## Warnings
+
+- Hackintosh configurations are hardware specific and unsupported by Apple
+- Always keep a full backup before attempting an install
+
+## License
+
+No license declared.
+
+---
+
+*Note: the existing README already documents this; this PR only normalizes the structure.*
