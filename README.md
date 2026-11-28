@@ -1,34 +1,26 @@
-# Hackintosh: Lenovo IdeaPad 130-14IKB on macOS Big Sur
+# EFI for Lenovo IdeaPad 130-14IKB on macOS Big Sur
 
-EFI folder and documentation for running **macOS Big Sur** on the **Lenovo IdeaPad 130-14IKB**. The existing README already includes a system screenshot (`SS.png`); this PR normalizes the structure.
+OpenCore EFI configuration for running **macOS Big Sur** on the **Lenovo IdeaPad 130-14IKB** laptop.
 
-## Target Hardware
+## Supported Hardware
 
-- Laptop: Lenovo IdeaPad 130-14IKB
-- macOS version: Big Sur
+- Lenovo IdeaPad 130-14IKB (Intel UHD 620 graphics)
 
-## What's Included
+## Installation
 
-- Bootloader EFI configuration for this machine
-- Screenshot of the working installation
+1. Back up all data before starting
+2. Create a macOS Big Sur install USB
+3. Mount the USB EFI partition and copy the EFI folder from this repository onto it
+4. In BIOS: enable AHCI, enable VT-x, disable secure boot
+5. Boot from the USB and install macOS Big Sur
+6. After the install completes, copy the EFI folder to the disk EFI partition
+7. Follow the OpenCore post install guide for USB mapping and ACPI patches matching your hardware revision
 
-## Installation Steps
-
-1. Back up your data first
-2. Prepare a macOS Big Sur install USB and mount its EFI partition
-3. Copy the EFI folder from this repository onto the USB EFI partition
-4. Adjust BIOS settings: AHCI mode, VT-x enabled, secure boot disabled
-5. Follow the OpenCore/Clover install guide for post install steps (USB mapping, kext/ACPI patches for your exact hardware revision)
-
-## Warnings
+## Notes
 
 - Hackintosh configurations are hardware specific and unsupported by Apple
-- Always keep a full backup before attempting an install
+- Kext and ACPI requirements vary per laptop revision; verify compatibility first
 
 ## License
 
 No license declared.
-
----
-
-*Note: the existing README already documents this; this PR only normalizes the structure.*
